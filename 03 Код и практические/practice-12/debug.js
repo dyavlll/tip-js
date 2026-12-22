@@ -1,0 +1,11 @@
+const {Store,read} = require('./store');
+const {buildList} = require('./query-builders');
+const store = new Store();
+store.db.exec(read('02_seed.sql'));
+const filters = {completed:false};
+const {sql,params} = buildList(filters);
+console.log('filters:', filters);
+console.log('SQL:', sql);
+console.log('params:',params);
+console.log('Task IDs:',store.list(filters).map(t=>t.id));
+store.db.close();
